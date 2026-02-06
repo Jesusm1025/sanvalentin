@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín?</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffebee;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            overflow: hidden;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+        img {
+            max-width: 250px;
+            border-radius: 10px;
+        }
+        h1 { color: #d32f2f; margin: 15px 0; }
+        .btn-container {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        #btnSi { background-color: #4caf50; color: white; }
+        #btnNo { background-color: #f44336; color: white; }
+        
+        /* Estilo para los corazones cayendo */
+        .corazon {
+            position: absolute;
+            color: #ff4081;
+            font-size: 20px;
+            top: -20px;
+            user-select: none;
+            z-index: 1;
+            animation: caer linear forwards;
+        }
+
+        @keyframes caer {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <img id="gifMain" src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExeGR2b3E3NHp2ZGJxNTZwdDk1OThhbTMzYWdnb2UybjdnbzIxOWZ6bSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Zl7u48zLVFgLpRwq6f/giphy.gif" alt="Gif tierno">
+        <h1 id="pregunta">¿Quieres ser mi San Valentín?</h1>
+        
+        <div class="btn-container" id="botones">
+            <button id="btnSi" onclick="aceptar()">Sí</button>
+            <button id="btnNo" onclick="rechazar()">No</button>
+        </div>
+    </div>
+
+    <script>
+        let etapa = 0;
+        const btnNo = document.getElementById('btnNo');
+        const pregunta = document.getElementById('pregunta');
+        const gif = document.getElementById('gifMain');
+
+        function rechazar() {
+            etapa++;
+            if (etapa === 1) {
+                pregunta.innerText = "¿Estás segura? 🥺";
+                btnNo.innerText = "No";
+            } else if (etapa === 2) {
+                pregunta.innerText = "¡No seas freca! ven, di que sí 🙄";
+                btnNo.innerText = "Sí"; 
+                btnNo.style.backgroundColor = "#4caf50";
+                btnNo.onclick = aceptar;
+            }
+        }
+
+        function aceptar() {
+            // Cambiar contenido
+            document.getElementById('mainContainer').innerHTML = `
+                <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnR4ZnU1eXJjaXgxcnJkc3dhem55Y3diZm1qaHA4ZXlrZ3dnYnhrZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/CPRW8Qq77eXPq/giphy.gif" alt="Celebración">
+                <h1>¡SABÍA QUE DIRÍAS QUE SÍ! ❤️</h1>
+                <p style="font-size: 1.2em; color: #555;">Prepárate para el mejor 14 de febrero.</p>
+            `;
+
+            // Lanzar lluvia de corazones
+            setInterval(crearCorazon, 150);
+        }
+
+        function crearCorazon() {
+            const corazon = document.createElement('div');
+            corazon.classList.add('corazon');
+            corazon.innerText = "❤️";
+            corazon.style.left = Math.random() * 100 + "vw";
+            corazon.style.animationDuration = (Math.random() * 2 + 3) + "s";
+            corazon.style.opacity = Math.random();
+            corazon.style.fontSize = (Math.random() * 10 + 20) + "px";
+            
+            document.body.appendChild(corazon);
+
+            setTimeout(() => {
+                corazon.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
